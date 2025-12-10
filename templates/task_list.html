@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Список завдань </h1>
+<a href="{% url 'task_create' %}" class="btn btn-outline-secondary my-3">Створити задачу</a>
+
+<div class="list-group">
+    {% for task in task_list %}
+    <a href="{% url 'task_detail' task.pk %}" class="list-group-item list-group-item-action">{{ task.title }}
+        {{task.deadline}} - {{task.status}} - {{task.priority}}
+    </a>    
+    {% endfor %}
+  </div>
+
+
+
+{% endblock content %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>завдання  </h1>
+<p><strong>Назва:</strong> {{ task.title }}</p>
+<p><strong>Опис:</strong> {{ task.description }}</p>
+<p><strong>Дедлайн:</strong> {{ task.deadline }}</p>
+<p><strong>Статус:</strong> {{ task.status }}</p>
+<p><strong>Пріоритет:</strong> {{ task.priority }}</p>
+<p><strong>Виконано:</strong> {{ task.completed }}</p>
+<p><strong>Автор:</strong> {{ task.author.username }}</p>
+<p><strong>Дата створення:</strong> {{ task.created_at }}</p>
+
+<a href="{% url 'task_update' task.pk %}" class="btn btn-outline-secondary my-3">Редагувати завдання</a>
+
+
+{% endblock content %}
